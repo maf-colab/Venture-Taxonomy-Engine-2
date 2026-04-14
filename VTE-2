@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Target 8.9 Venture Taxonomy Engine (VTE)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        :root { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .vte-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        input[type="range"] { 
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #1e293b;
+            border: 4px solid #3b82f6;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+<div id="vte-container" class="max-w-6xl mx-auto my-4 md:my-10 bg-white shadow-2xl rounded-[2rem] overflow-hidden border border-slate-200">
+    
+    <!-- HEADER -->
+    <header class="bg-slate-900 p-8 md:p-12 text-white">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight">Target 8.9 Venture Taxonomy Engine (VTE)</h1>
+                <p class="mt-4 text-slate-400 text-lg font-medium max-w-3xl">
+                    High-precision classification and capital alignment for tourism-related sustainable development ventures.
+                </p>
+            </div>
+            <div id="vte-progress-badge" class="bg-blue-600 px-6 py-2 rounded-full font-bold text-sm tracking-widest uppercase">
+                Step <span id="current-step-display">1</span> / 7
+            </div>
+        </div>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="h-2 w-full bg-slate-100">
+        <div id="vte-progress-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <div class="p-8 md:p-14">
+        
+        <!-- STEP 0: VENTURE CONTEXT -->
+        <div id="step-0" class="vte-step">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold mb-3">Venture Context & Profiling</h2>
+                <p class="text-slate-500 text-lg">Define the baseline legal and operational attributes of the enterprise.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-500 uppercase">Venture Name</label>
+                    <input type="text" id="v_name" placeholder="Official Entity Name" class="w-full border-2 border-slate-100 p-5 rounded-2xl focus:border-blue-500 outline-none text-lg font-semibold bg-slate-50">
+                </div>
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-500 uppercase">Principal Revenue Source</label>
+                    <select id="v_rev" class="w-full border-2 border-slate-100 p-5 rounded-2xl focus:border-blue-500 outline-none text-lg font-semibold bg-slate-50">
+                        <option value="B2C">B2C Services: Hotels, Tours, or Restaurants</option>
+                        <option value="B2B">B2B: Wholesale, DMC, TMC, or MICE Contracts</option>
+                        <option value="Hybrid">Hybrid: Combined B2C & B2B Operations</option>
+                        <option value="SaaS">Technology: SaaS or Digital Subscriptions</option>
+                        <option value="Platform">Marketplace: Commissions & Transaction Fees</option>
+                        <option value="Grants">Development: Grants & Non-Dilutive Funding</option>
+                    </select>
+                </div>
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-500 uppercase">Legal Constitution</label>
+                    <select id="v_legal" class="w-full border-2 border-slate-100 p-5 rounded-2xl focus:border-blue-500 outline-none text-lg font-semibold bg-slate-50">
+                        <option value="Commercial">For-Profit Corporation</option>
+                        <option value="Social">Social Enterprise</option>
+                        <option value="NGO">Non-Profit / Foundation</option>
+                        <option value="Informal">Informal / Individual / Sole Proprietor</option>
+                    </select>
+                </div>
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-500 uppercase">Operational Scale</label>
+                    <select id="v_scale" class="w-full border-2 border-slate-100 p-5 rounded-2xl focus:border-blue-500 outline-none text-lg font-semibold bg-slate-50">
+                        <option value="Micro">Micro (1-10 staff)</option>
+                        <option value="Small">Small (11-50 staff)</option>
+                        <option value="Medium">Medium (51-250 staff)</option>
+                        <option value="Large">Large (250+ staff)</option>
+                    </select>
+                </div>
+                <div class="space-y-3 md:col-span-2">
+                    <label class="block text-sm font-bold text-slate-500 uppercase">Venture Stage Taxonomy</label>
+                    <select id="v_stage" class="w-full border-2 border-blue-100 p-5 rounded-2xl focus:border-blue-500 outline-none text-lg font-semibold bg-blue-50/50">
+                        <option value="Idea">Idea: Concept only; no real market validation</option>
+                        <option value="Pre-seed">Pre-seed: MVP/prototype, interviews, early testing</option>
+                        <option value="Seed">Seed: Early paying customers, pilots, first traction</option>
+                        <option value="Early-Growth">Early Growth: Product-market fit emerging, unit economics</option>
+                        <option value="Growth">Growth: Repeatable demand, scaled operations</option>
+                        <option value="Maturity">Maturity: Stable cash flow, institutional readiness</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="changeStep(1)" class="w-full mt-12 bg-blue-600 hover:bg-blue-700 text-white py-6 rounded-2xl font-black text-xl shadow-xl transition-all hover:scale-[1.01] active:scale-95">
+                Initialize Taxonomy Assessment →
+            </button>
+        </div>
+
+        <!-- ASSESSMENT ENGINE (DYNAMIC) -->
+        <div id="assessment-area" class="vte-step hidden">
+            <div id="dim-header" class="mb-14 border-l-8 border-blue-600 pl-8 py-2">
+                <span id="dim-letter" class="text-blue-600 font-black text-xl block mb-1">DIMENSION A</span>
+                <h2 id="dim-title" class="text-4xl font-extrabold tracking-tight">Title</h2>
+                <p id="dim-desc" class="mt-4 text-slate-500 text-lg max-w-4xl"></p>
+            </div>
+
+            <div id="questions-container" class="space-y-12">
+                <!-- Questions injected here -->
+            </div>
+
+            <div class="mt-20 pt-10 border-t border-slate-100 flex flex-col md:flex-row justify-between gap-6 no-print">
+                <button onclick="changeStep(currentStep - 1)" class="px-10 py-5 rounded-2xl font-bold text-slate-400 hover:text-slate-900 transition-all">
+                    ← Previous Dimension
+                </button>
+                <button id="next-btn" onclick="handleNextClick()" class="bg-slate-900 text-white px-14 py-5 rounded-2xl font-black text-xl hover:bg-black shadow-lg transition-all flex items-center justify-center">
+                    Continue <span class="ml-3">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FINAL VTE REPORT -->
+        <div id="report-area" class="vte-step hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
+                <!-- Primary Classification -->
+                <div class="lg:col-span-2 bg-slate-900 rounded-[2.5rem] p-10 md:p-14 text-white shadow-2xl">
+                    <h5 class="text-blue-400 font-black uppercase tracking-widest text-xs mb-4">VTE Classification Result</h5>
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h3 id="res-type" class="text-4xl font-black leading-tight">Venture Type</h3>
+                            <p id="res-stage-tag" class="text-blue-400 font-bold uppercase text-sm mt-2 tracking-wide"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white/10 p-6 rounded-3xl border border-white/10">
+                            <span class="block text-[10px] uppercase font-bold text-blue-300 mb-2">Diagnostic Focus</span>
+                            <span id="res-focus" class="text-xl font-bold text-slate-200">--</span>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-3xl border border-white/10">
+                            <span class="block text-[10px] uppercase font-bold text-blue-300 mb-2">Investment Thesis</span>
+                            <span id="res-thesis" class="text-sm font-medium text-slate-300 leading-relaxed">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Profile -->
+                <div class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-200">
+                    <h5 class="text-slate-400 font-black uppercase text-xs mb-8">Dimension Profile</h5>
+                    <div id="score-bars" class="space-y-6">
+                        <!-- Bars injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capital Implication Grid -->
+            <div class="bg-white border-2 border-slate-100 rounded-[3rem] p-10 md:p-16">
+                <div class="mb-12">
+                    <h4 class="text-3xl font-black mb-2">Recommended Capital Instruments</h4>
+                    <p class="text-slate-500 font-medium">Mapped via the Venture Type/Stage matching layer and Practical Decision Rules.</p>
+                </div>
+
+                <div id="capital-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Cards injected here -->
+                </div>
+
+                <!-- Decision Rules Callout -->
+                <div id="rule-callout" class="mt-12 p-8 bg-blue-50 rounded-3xl border border-blue-100 hidden">
+                    <h5 class="text-blue-800 font-black uppercase text-xs mb-4">Applied Decision Rules</h5>
+                    <ul id="applied-rules" class="text-blue-900 text-sm space-y-2 list-disc list-inside"></ul>
+                </div>
+            </div>
+
+            <div class="mt-16 flex flex-col md:flex-row justify-center gap-6 no-print">
+                <button onclick="window.print()" class="bg-slate-900 text-white px-12 py-6 rounded-2xl font-black shadow-xl hover:bg-black transition-all">Download PDF Report</button>
+                <button onclick="location.reload()" class="bg-white border-2 border-slate-200 text-slate-600 px-12 py-6 rounded-2xl font-black hover:bg-slate-50">Reset VTE Analysis</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dimensions = [
+        {
+            id: 'A', title: 'Operational Maturity & Formality',
+            desc: 'Assessing institutionalization: from owner-led informal activities to auditable systems.',
+            questions: [
+                { id: 'A1', label: 'Regulatory Compliance', options: ['Unregistered/Informal', 'Basic Registration', 'Full SME Incorporation', 'Regulated/Audited Entity', 'Publicly Listed Ready'] },
+                { id: 'A2', label: 'Governance Complexity', options: ['Owner-centric', 'Founder-led + Small Team', 'Professional Management', 'Board of Directors Oversight', 'Institutional Governance'] },
+                { id: 'A3', label: 'Human Resource Management', options: ['Ad-hoc/Family Labor', 'Informal Staffing', 'Contractual Employment', 'Formal HR & Benefits', 'Advanced Talent Development'] },
+                { id: 'A4', label: 'Financial Internal Controls', options: ['Manual Cash Tracking', 'Basic Excel Records', 'Accounting Software (SaaS)', 'Internal Controls & ERP', 'Full External Audits'] }
+            ]
+        },
+        {
+            id: 'B', title: 'Asset Intensity & Fixed Capital',
+            desc: 'Evaluating physical vs intangible assets to determine debt-service capacity.',
+            questions: [
+                { id: 'B1', label: 'Fixed Asset Dependency', options: ['Asset-light (Digital)', 'Service-centric (Guides)', 'Mixed (Owned Equipment)', 'Asset-Heavy (Hotel/Fleet)', 'Infra-Heavy (Airport/Resort)'] },
+                { id: 'B2', label: 'Location Specificity', options: ['Agnostic/Remote', 'City-wide/Flexible', 'Regionally Locked', 'Site-Specific (Ecolodge)', 'Destination Anchor'] },
+                { id: 'B3', label: 'Capital Maintenance (CAPEX)', options: ['Near-Zero', 'Low (Digital Maintenance)', 'Moderate Cycle', 'Heavy Re-investment', 'Intensive Infrastructure'] }
+            ]
+        },
+        {
+            id: 'C', title: 'Market Logic & Scalability',
+            desc: 'Differentiating livelihood stability from exponential tech-enabled growth.',
+            questions: [
+                { id: 'C1', label: 'Growth Orientation', options: ['Subsistence/Livelihood', 'Steady Organic Growth', 'Regional Scaling', 'Aggressive Growth/National', 'Exponential/Platform Model'] },
+                { id: 'C2', label: 'Marginal Cost of Growth', options: ['Prohibitive (1:1 Labor)', 'High (Physical Expansion)', 'Moderate', 'Low (Tech Enabled)', 'Near-Zero (Network Effects)'] },
+                { id: 'C3', label: 'Market Reach', options: ['Community Only', 'City-level', 'Regional/Provincial', 'National Marketplace', 'Global Distribution'] }
+            ]
+        },
+        {
+            id: 'D', title: 'Digital & Technology Integration',
+            desc: 'Measuring the extent of proprietary or third-party technology moats.',
+            questions: [
+                { id: 'D1', label: 'Tech Stack Adoption', options: ['No Digital Presence', 'Basic Social Media/Web', 'Integrated Booking/CRM', 'Data-Driven Ops', 'Proprietary Tech IP'] },
+                { id: 'D2', label: 'Data Sophistication', options: ['Analog/Memory', 'Basic Customer Lists', 'Segmented Data (CRM)', 'Predictive Analysis', 'AI-Optimized Systems'] }
+            ]
+        },
+        {
+            id: 'E', title: 'Impact Intent & ESG Integrity',
+            desc: 'Quantifying Target 8.9 goals: job creation and cultural promotion.',
+            questions: [
+                { id: 'E1', label: 'Impact Intentionality', options: ['None (Profit Only)', 'Passive/Regulatory Compliance', 'Impact-Aware (ESG)', 'Mission-Driven/Impact-First', 'Radical Impact Locked-in'] },
+                { id: 'E2', label: 'Reporting & Verification', options: ['No Measurement', 'Anecdotal Success Stories', 'Key KPIs Tracked', 'Certified Metrics (B-Corp)', 'Independent Impact Audits'] },
+                { id: 'E3', label: 'Local Value Chain Inclusion', options: ['Import Dependent', 'Low Local Sourcing', 'Active Local Procurement', 'Community Ownership/Shared Value', 'Local Circular Economy'] }
+            ]
+        },
+        {
+            id: 'F', title: 'Ecosystem Enabler Role',
+            desc: 'Identifying ventures that act as catalysts for other MSMEs in a cluster.',
+            questions: [
+                { id: 'F1', label: 'Systemic Contribution', options: ['Isolated Operator', 'Competitive Participant', 'Passive Collaborator', 'Active Cluster Hub', 'Critical Destination Enabler'] }
+            ]
+        }
+    ];
+
+    const allInstruments = {
+        "Impact Grants": { type: "Non-repayable", color: "bg-emerald-50 text-emerald-800", definition: "Non-repayable funding for social, environmental, or innovation objectives.", example: "Rural women's tourism training or digital pilot for MSMEs." },
+        "Technical Assistance": { type: "Advisory", color: "bg-blue-50 text-blue-800", definition: "Non-financial support to improve readiness, systems, or performance.", example: "TA for hotels to install energy management systems." },
+        "Angel Capital": { type: "Early Equity", color: "bg-purple-50 text-purple-800", definition: "Early-stage equity from individual investors.", example: "Early-stage booking-tech startup." },
+        "Venture Capital": { type: "Growth Equity", color: "bg-indigo-50 text-indigo-800", definition: "Equity for scalable, high-growth ventures.", example: "Travel SaaS or marketplace." },
+        "Impact Equity": { type: "Patient Capital", color: "bg-teal-50 text-teal-800", definition: "Equity seeking both impact and financial return.", example: "Community-based booking platform." },
+        "Traditional Debt": { type: "Bank/Loan", color: "bg-slate-100 text-slate-800", definition: "Bank debt, term loans, or asset-backed financing.", example: "Hotel renovation or fleet financing." },
+        "Revenue-Based Finance": { type: "Revenue Share", color: "bg-orange-50 text-orange-800", definition: "Capital repaid as a share of revenue.", example: "Multi-property operator funding direct booking campaigns." },
+        "Venture Debt": { type: "Structured Debt", color: "bg-rose-50 text-rose-800", definition: "Debt for venture-backed companies.", example: "VC-backed SaaS extending runway." },
+        "Sustainability-Linked Loans": { type: "ESG Performance", color: "bg-lime-50 text-lime-800", definition: "Loans with pricing linked to ESG KPIs.", example: "Hotel chain lowering emissions." },
+        "Green Bonds": { type: "Public Debt", color: "bg-green-50 text-green-800", definition: "Bond proceeds earmarked for green assets.", example: "Resort renewable energy infrastructure." },
+        "Blended Finance": { type: "Public-Private", color: "bg-cyan-50 text-cyan-800", definition: "Structured combination of concessional and commercial capital.", example: "Island waste-tourism infrastructure." }
+    };
+
+    let currentStep = 0;
+    let responses = {};
+
+    function changeStep(newStep) {
+        document.querySelectorAll('.vte-step').forEach(s => s.classList.add('hidden'));
+        if (newStep === 0) {
+            document.getElementById('step-0').classList.remove('hidden');
+        } else if (newStep <= dimensions.length) {
+            document.getElementById('assessment-area').classList.remove('hidden');
+            renderDimension(newStep - 1);
+        } else {
+            generateReport();
+            document.getElementById('report-area').classList.remove('hidden');
+        }
+        currentStep = newStep;
+        updateUI();
+        window.scrollTo(0,0);
+    }
+
+    function updateUI() {
+        document.getElementById('current-step-display').innerText = currentStep + 1;
+        const pct = (currentStep / (dimensions.length + 1)) * 100;
+        document.getElementById('vte-progress-bar').style.width = pct + '%';
+    }
+
+    function renderDimension(idx) {
+        const dim = dimensions[idx];
+        document.getElementById('dim-letter').innerText = `DIMENSION ${dim.id}`;
+        document.getElementById('dim-title').innerText = dim.title;
+        document.getElementById('dim-desc').innerText = dim.desc;
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        dim.questions.forEach(q => {
+            const val = responses[q.id] || 3;
+            const card = document.createElement('div');
+            card.className = "bg-white p-10 rounded-3xl border border-slate-100 shadow-sm vte-card border-l-8 border-l-slate-100 hover:border-l-blue-500";
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
+                    <h4 class="text-xl font-extrabold text-slate-800">${q.label}</h4>
+                    <div class="bg-slate-900 text-white px-5 py-2 rounded-xl text-sm font-black">LEVEL: <span id="val-${q.id}" class="text-blue-400 text-lg ml-2">${val}</span></div>
+                </div>
+                <input type="range" min="1" max="5" value="${val}" step="1" oninput="updateVal('${q.id}', this.value)" class="mb-6">
+                <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest px-2">
+                    <span class="w-1/4">${q.options[0]}</span>
+                    <span class="w-1/4 text-center">${q.options[2]}</span>
+                    <span class="w-1/4 text-right">${q.options[4]}</span>
+                </div>
+            `;
+            container.appendChild(card);
+            responses[q.id] = val;
+        });
+        document.getElementById('next-btn').innerHTML = (idx === dimensions.length - 1) ? 'Generate Recommendation <span class="ml-3">→</span>' : 'Next Dimension <span class="ml-3">→</span>';
+    }
+
+    function updateVal(id, val) {
+        responses[id] = parseInt(val);
+        document.getElementById(`val-${id}`).innerText = val;
+    }
+
+    function handleNextClick() { changeStep(currentStep + 1); }
+
+    function generateReport() {
+        const stage = document.getElementById('v_stage').value;
+        const scores = {};
+        dimensions.forEach(d => {
+            const sum = d.questions.reduce((a, q) => a + responses[q.id], 0);
+            scores[d.id] = sum / d.questions.length;
+        });
+
+        // 1. Determine Venture Type based on dimensions
+        let type = "Tourism SME Operator";
+        if (scores.A < 2.5) type = "Micro / Informal Tourism Enterprise";
+        else if (scores.C > 3.8 && scores.D > 3.5) type = "Tech Venture";
+        else if (scores.C > 3.2) type = "Growth SME";
+        else if (scores.E > 4.0) type = "Impact Venture";
+        else if (scores.F > 4.0 && scores.B > 4.0) type = "Destination / Infrastructure Project";
+        else if (document.getElementById('v_legal').value === 'NGO') type = "NGO / Ecosystem Enabler";
+
+        document.getElementById('res-type').innerText = type;
+        document.getElementById('res-stage-tag').innerText = `Stage: ${stage}`;
+
+        // 2. Practical Decision Rules logic
+        const appliedRules = [];
+        const recommendedNames = [];
+
+        // Rule 1: Cash flow check for Debt
+        const canRepay = (scores.A > 3.5 && stage !== 'Idea' && stage !== 'Pre-seed');
+        
+        // Rule 2: Scalability check for VC
+        const isScalable = (scores.C > 3.5);
+
+        // Core Matrix Matcher (from Table 10)
+        const matrix = {
+            "Micro / Informal Tourism Enterprise": { 
+                "Idea": ["Impact Grants", "Technical Assistance"],
+                "Pre-seed": ["Impact Grants", "Technical Assistance"],
+                "Seed": ["Traditional Debt", "Impact Grants"],
+                "Early-Growth": ["Traditional Debt", "Technical Assistance"],
+                "Growth": ["Traditional Debt"],
+                "Maturity": ["Traditional Debt", "Sustainability-Linked Loans"]
+            },
+            "Tourism SME Operator": {
+                "Idea": ["Technical Assistance", "Impact Grants"],
+                "Pre-seed": ["Technical Assistance", "Impact Grants"],
+                "Seed": ["Traditional Debt", "Impact Grants"],
+                "Early-Growth": ["Traditional Debt", "Revenue-Based Finance"],
+                "Growth": ["Traditional Debt", "Sustainability-Linked Loans"],
+                "Maturity": ["Traditional Debt", "Sustainability-Linked Loans"]
+            },
+            "Growth SME": {
+                "Idea": ["Technical Assistance"],
+                "Pre-seed": ["Angel Capital", "Technical Assistance"],
+                "Seed": ["Revenue-Based Finance", "Traditional Debt"],
+                "Early-Growth": ["Traditional Debt", "Revenue-Based Finance"],
+                "Growth": ["Traditional Debt", "Sustainability-Linked Loans"],
+                "Maturity": ["Traditional Debt", "Sustainability-Linked Loans"]
+            },
+            "Tech Venture": {
+                "Idea": ["Angel Capital"],
+                "Pre-seed": ["Angel Capital", "Impact Grants"],
+                "Seed": ["Angel Capital", "Venture Capital"],
+                "Early-Growth": ["Venture Capital"],
+                "Growth": ["Venture Capital", "Venture Debt"],
+                "Maturity": ["Venture Debt", "Impact Equity"]
+            },
+            "Impact Venture": {
+                "Idea": ["Impact Grants", "Technical Assistance"],
+                "Pre-seed": ["Impact Grants", "Angel Capital"],
+                "Seed": ["Impact Equity", "Impact Grants"],
+                "Early-Growth": ["Impact Equity", "Traditional Debt"],
+                "Growth": ["Impact Equity", "Traditional Debt", "Sustainability-Linked Loans"],
+                "Maturity": ["Impact Equity", "Traditional Debt"]
+            },
+            "Destination / Infrastructure Project": {
+                "Idea": ["Impact Grants", "Technical Assistance"],
+                "Pre-seed": ["Impact Grants", "Blended Finance"],
+                "Seed": ["Blended Finance"],
+                "Early-Growth": ["Blended Finance"],
+                "Growth": ["Blended Finance", "Sustainability-Linked Loans"],
+                "Maturity": ["Green Bonds", "Blended Finance", "Traditional Debt"]
+            },
+            "NGO / Ecosystem Enabler": {
+                "Idea": ["Impact Grants", "Technical Assistance"],
+                "Pre-seed": ["Impact Grants", "Technical Assistance"],
+                "Seed": ["Impact Grants", "Technical Assistance"],
+                "Early-Growth": ["Impact Grants", "Technical Assistance"],
+                "Growth": ["Impact Grants", "Technical Assistance", "Blended Finance"],
+                "Maturity": ["Impact Grants", "Technical Assistance"]
+            }
+        };
+
+        const baseRecs = matrix[type][stage] || ["Technical Assistance"];
+        baseRecs.forEach(r => recommendedNames.push(r));
+
+        // Refinement via Rules
+        if (!canRepay) {
+            const filtered = recommendedNames.filter(r => r !== "Traditional Debt" && r !== "Venture Debt" && r !== "Green Bonds");
+            if (filtered.length !== recommendedNames.length) {
+                appliedRules.push("Rule 1: Limited near-term cash flow detected; deprioritizing debt instruments.");
+            }
+        }
+        if (!isScalable && recommendedNames.includes("Venture Capital")) {
+            recommendedNames.splice(recommendedNames.indexOf("Venture Capital"), 1);
+            appliedRules.push("Rule 2: Venture lacks structural scalability; VC is not the default instrument.");
+        }
+        if (scores.F > 3.5 || scores.E > 3.5) {
+            if (!recommendedNames.includes("Technical Assistance")) recommendedNames.push("Technical Assistance");
+            appliedRules.push("Rule 3: Public-good spillovers identified; prioritizing TA for ecosystem stewardship.");
+        }
+        if (stage === 'Growth' && scores.E > 3.5) {
+            if (!recommendedNames.includes("Sustainability-Linked Loans")) recommendedNames.push("Sustainability-Linked Loans");
+            appliedRules.push("Rule 5: Measurable ESG potential found; suggesting Sustainability-Linked Loans.");
+        }
+        if (type === "Growth SME" && stage === "Maturity") {
+             appliedRules.push("Rule 6: Green bonds reserved for large institutional pools; excluded from SME track.");
+        }
+
+        // Display results
+        const grid = document.getElementById('capital-grid');
+        grid.innerHTML = '';
+        [...new Set(recommendedNames)].forEach(name => {
+            const inst = allInstruments[name];
+            grid.innerHTML += `
+                <div class="p-8 rounded-[2.5rem] border-2 border-slate-50 ${inst.color} shadow-sm hover:shadow-lg transition-all flex flex-col justify-between h-full">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">${inst.type}</span>
+                        <h6 class="text-2xl font-black mt-2 mb-4 leading-tight">${name}</h6>
+                        <p class="text-sm font-medium leading-relaxed opacity-90">${inst.definition}</p>
+                    </div>
+                    <div class="pt-6 border-t border-black/5 mt-6">
+                        <p class="text-[10px] font-bold uppercase text-slate-500 mb-1">Target 8.9 Example</p>
+                        <p class="text-xs font-semibold italic opacity-80">${inst.example}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Display Bars
+        const barContainer = document.getElementById('score-bars');
+        barContainer.innerHTML = '';
+        dimensions.forEach(d => {
+            const val = scores[d.id];
+            const pct = (val / 5) * 100;
+            barContainer.innerHTML += `
+                <div>
+                    <div class="flex justify-between text-[10px] font-black uppercase mb-2">
+                        <span class="text-slate-500">${d.title}</span>
+                        <span class="text-slate-900">${val.toFixed(1)}</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-600 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Display Rules
+        const ruleDiv = document.getElementById('rule-callout');
+        const ruleList = document.getElementById('applied-rules');
+        if (appliedRules.length > 0) {
+            ruleDiv.classList.remove('hidden');
+            ruleList.innerHTML = appliedRules.map(r => `<li>${r}</li>`).join('');
+        } else {
+            ruleDiv.classList.add('hidden');
+        }
+
+        document.getElementById('res-focus').innerText = (isScalable ? "Scaling & Market Share" : "Resilience & Efficiency");
+        document.getElementById('res-thesis').innerText = `Target 8.9 alignment for a ${type} at the ${stage} stage, balancing ${type === 'Tech Venture' ? 'capital growth' : 'operational stability'} with sustainability transition.`;
+    }
+
+    window.onload = () => changeStep(0);
+</script>
+</body>
+</html>
